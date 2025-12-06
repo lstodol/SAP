@@ -1,0 +1,13 @@
+[
+  {
+    "name": "SAP.COM_test",
+    "is_active": false,
+    "interface": "azure_adls",
+    "source_file_extension": "json",
+    "source_path": "SAP.COM/SAP.COM_test",
+    "target_schema": "dgbd",
+    "target_table": "sap_test",
+    "solution_name": "SAP.COM",
+    "schedule_group": "intraday"
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "table_name": "marketo_stream_data_ep",
+    "target_schema": "dgbd",
+    "solution_name": "marketo",
+    "primary_key_columns": "marketoGUID",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "marketo_activity",
+      "static_prefix": "delta",
+      "insert": "clicklink_piihandled"
+    }
+  }
+]

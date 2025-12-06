@@ -1,0 +1,35 @@
+[
+  {
+    "name": "marketo_streamdata",
+    "is_active": false,
+    "interface": "azure_adls",
+    "source_file_extension": "csv",
+    "source_path": "marketo/streamdata",
+    "target_schema": "dgbd",
+    "target_table": "marketo_streamdata",
+    "solution_name": "MARKETO",
+    "schedule_group": "intraday"
+  },
+  {
+    "name": "marketo_streamdata_json",
+    "is_active": false,
+    "interface": "azure_adls",
+    "source_file_extension": "json",
+    "source_path": "marketo/streamdata_json",
+    "target_schema": "dgbd",
+    "target_table": "marketo_streamdata_json",
+    "solution_name": "MARKETO",
+    "schedule_group": "intraday"
+  },
+  {
+    "name": "marketo_streamdata_json",
+    "is_active": true,
+    "interface": "azure_adls",
+    "source_file_extension": "json",
+    "source_path": "marketo",
+    "target_schema": "dgbd",
+    "target_table": "marketo_streamdata_ep",
+    "solution_name": "MARKETO",
+    "schedule_group": "intraday"
+  }
+]

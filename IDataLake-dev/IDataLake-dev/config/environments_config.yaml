@@ -1,0 +1,73 @@
+environments:
+  dev:
+    env: dev
+    azure_storage_account_name: coredatalaketestint
+    dbx_secret_scope: TEST_DGBD_SCOPE
+    azure_spn_client_secret: DGBD_ADLS_CLIENT_SECRET
+    azure_spn_client_id: DGBD_ADLS_CLIENT_ID
+    azure_tenant_id: DGBD_ADLS_TENANT_ID
+    data_area: dgbd 
+    landing_path: 'abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/'
+    metadata_table: '{uc_catalog}.{uc_schema}.load_history'
+    uc_catalog: 'dgbd_test_data'
+    uc_schema: 'dgbd_schema'
+    layers:
+      raw:
+        layer_name: raw
+        layer_prefix: raw
+        folder: 'inbox/'
+        layer_active_solutions: []
+        uc_volume: 'dgbd_internal_inbox_volume'
+        uc_volume_path: '/Volumes/{uc_catalog}/{uc_schema}/{uc_volume}'
+      bronze:
+        layer_name: bronze
+        layer_prefix: brz
+        folder: 'store/bronze'
+        layer_active_solutions: []
+        uc_target_table_path: '{uc_catalog}.{uc_schema}' 
+      silver:
+        layer_name: silver
+        layer_prefix: slr
+        folder: 'store/silver'
+        layer_active_solutions: []
+      gold:
+        layer_name: silver
+        layer_prefix: gld
+        folder: 'store/gold'
+        layer_active_solutions: []
+  prod:
+    env: prod
+    azure_storage_account_name: coredatalakeprodint
+    dbx_secret_scope: PROD_DGBD_SCOPE
+    azure_spn_client_secret: SPN_445_PROD_DGBD_SECRET
+    azure_spn_client_id: SPN_445_PROD_DGBD_ID
+    azure_tenant_id: DGBD_ADLS_TENANT_ID
+    data_area: dgbd
+    landing_path: 'abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/'
+    metadata_table: '{uc_catalog}.{uc_schema}.load_history'
+    uc_catalog: 'dgbd_prod_data'
+    uc_schema: 'dgbd_schema'
+    layers:
+      raw:
+        layer_name: raw
+        layer_prefix: raw
+        folder: 'inbox/'
+        layer_active_solutions: []
+        uc_volume: 'dgbd_internal_inbox_volume'
+        uc_volume_path: '/Volumes/{uc_catalog}/{uc_schema}/{uc_volume}'
+      bronze:
+        layer_name: bronze
+        layer_prefix: brz
+        folder: 'store/bronze'
+        layer_active_solutions: []
+        uc_target_table_path: '{uc_catalog}.{uc_schema}' 
+      silver:
+        layer_name: silver
+        layer_prefix: slr
+        folder: 'store/silver'
+        layer_active_solutions: []
+      gold:
+        layer_name: silver
+        layer_prefix: gld
+        folder: 'store/gold'
+        layer_active_solutions: []

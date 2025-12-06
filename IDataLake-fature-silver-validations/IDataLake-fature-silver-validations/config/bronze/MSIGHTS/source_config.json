@@ -1,0 +1,15 @@
+[
+  {
+    "name": "msights_meta_facebook_leads",
+    "is_active": true,
+    "interface": "s3",
+    "source_file_extension": "csv",
+    "source_path": "Meta/",
+    "target_schema": "dgbd",
+    "target_table": "msights_meta_facebook_leads",
+    "solution_name": "MSIGHTS",
+    "schedule_group": "intraday",
+    "aws_bucket_name": "sap-bm",
+    "aws_region_name": "us-east-1"
+  }
+]

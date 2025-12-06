@@ -1,0 +1,93 @@
+# This is a Databricks asset bundle definition for dgbd.
+# The Databricks extension requires databricks.yml configuration file.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+bundle:
+  name: dgbd
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+workspace:
+  root_path: /Shared/.bundle/${bundle.name}/${bundle.target}
+
+variables:
+  environment: 
+    default: dev
+  pipeline_runner_id:
+    default: cb76c9d0-9df4-4be5-953a-8718a6588b5e
+  root_path: 
+    default: /Shared/.bundle/${bundle.name}/${bundle.target}
+  policy_id:
+    default: 001A675484A5DF07
+  pause_status:
+    default: PAUSED
+  job_failure_contact_list:
+    default:
+      - girish.ramachandrappa@sap.com
+      - geethanjali.juneja@sap.com
+      - nitin.singh03@sap.com
+      - manuel.osterbauer@sap.com
+      - andreas.rudolf@sap.com
+      - ardhendu.karna@sap.com
+
+targets:
+  dev-legacy:
+    mode: development
+    workspace:
+      host: https://adb-2486274436240795.15.azuredatabricks.net
+
+# PROO MWS
+# PROD MWS Work in progress
+  prod-mws-wip:
+    mode: development
+    workspace:
+      host: https://adb-40109106846763.3.azuredatabricks.net
+      root_path: /Shared/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      environment: prod
+      pipeline_runner_id: 5ee5fe6b-6ef1-46fa-8a85-b0e226b9b49e # PROD service principal
+      root_path: /Shared/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+      policy_id: 001A675484A5DF07
+      
+  prod-mws:
+    mode: production
+    workspace:
+      host: https://adb-40109106846763.3.azuredatabricks.net
+    variables:
+      environment: prod
+      pipeline_runner_id: 5ee5fe6b-6ef1-46fa-8a85-b0e226b9b49e # PROD service principal
+      pause_status: UNPAUSED
+      policy_id: 001A675484A5DF07
+
+# TEST MWS
+# TEST MWS Work in progress
+  test-mws-wip:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-2634611612960646.6.azuredatabricks.net
+      root_path: /Shared/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      environment: dev
+      pipeline_runner_id: cb76c9d0-9df4-4be5-953a-8718a6588b5e # TEST service principal
+      root_path: /Shared/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+      policy_id: 00135D3C3BD57D66
+      job_failure_contact_list:
+      - ${workspace.current_user.userName}
+
+  test-mws:
+    mode: production    
+    workspace:
+      host: https://adb-2634611612960646.6.azuredatabricks.net
+    variables:
+      environment: dev
+      pipeline_runner_id: cb76c9d0-9df4-4be5-953a-8718a6588b5e # TEST service principal
+      policy_id: 00135D3C3BD57D66
+
+  ## Optionally, there could be 'staging' or 'prod' targets here.
+  #
+  # prod:
+  #   workspace:
+  #     host: https://adb-2486274436240795.15.azuredatabricks.net

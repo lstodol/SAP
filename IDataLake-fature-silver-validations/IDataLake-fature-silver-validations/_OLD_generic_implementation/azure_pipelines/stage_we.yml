@@ -1,0 +1,71 @@
+parameters:
+  - name: createPR
+    displayName: Create Pull Request
+    type: boolean
+    default: false
+  - name: pullRequestBodyMessage
+    displayName: PR Body message
+    type: string
+    default: Automated Stage Release
+  - name: skipValidation
+    displayName: Skip Validation
+    type: boolean
+    default: false
+  - name: createRelease
+    displayName: Create Release
+    type: boolean
+    default: false
+  - name: releaseVersion
+    displayName: Release Version
+    type: string
+    default: X.Y.Z
+
+variables:
+  - name: env
+    value: 'stage'
+  - name: branch
+    value: 'release'
+  - name: isValidBranch
+    value: $[ startsWith(variables['Build.SourceBranch'], 'refs/tags/') ]
+  - name: AutoMergeBranch
+    value: true
+  - name: storageAccountName
+    value: 'stage0we0cdi0app0st'
+  - name: keyVaultName
+    value: 'stage-we-cdi-core-kv'
+  - name: pool_name
+    value: 'stage-we-cdi-vmss-agent-pool'
+  - name: cert_file_name
+    value: 'cxs-producer-stage.pfx'
+  - name: githubUsername
+    value: 'dev-cdi-github-serviceuser'
+  - name: createPR
+    ${{ if eq(parameters.createPR, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+  - name: createRelease
+    ${{ if eq(parameters.createRelease, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+  - name: pullRequestBodyMessage
+    value: ${{parameters.pullRequestBodyMessage}}
+  - name: skipValidation
+    ${{ if eq(parameters.skipValidation, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+
+pr: none
+trigger: none
+
+lockBehavior: sequential
+
+pool:
+  name: '$(pool_name)'
+#pool:
+#  vmImage: ubuntu-latest
+
+extends:
+  template: base.yml

@@ -1,0 +1,19 @@
+name: SonarQube Integration
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build:
+    uses: ITMarketing/TestAutomationJSL/.github/workflows/pythonTemplate.yml@master
+    with:
+      repository: ${{ github.event.repository.name }}
+      branch: ${{ github.head_ref }}
+      pr_number: ${{ github.event.pull_request.number }}
+      
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+      GHAS_TECHUSER_TOKEN: ${{secrets.GHAS_TECHUSER_TOKEN }}

@@ -1,0 +1,7 @@
+{
+  "column_patterns": [
+    "encryptedValue",
+    "hashedValue",
+    "piiReferenceKey"
+  ]
+}

@@ -1,0 +1,15 @@
+requests>=2.32.3
+databricks-sdk>=0.36.0
+deltalake>=0.14.0
+azure.identity>=1.15.0
+azure-storage-blob>=12.19.0
+databricks-connect>=13.3.2
+hdbcli>=2.19.25
+pytest>=8.0.0
+pytest-mock>=3.12.0
+dbconnect>=1.0.0
+pre-commit>=4.1.0
+flake8>=7.0.0
+flake8-docstrings>=1.7.0
+black>=24.2.0
+coverage

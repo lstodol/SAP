@@ -1,0 +1,29 @@
+[
+  {
+    "environment_name": "Development",
+    "environment_prefix": "stage",
+    "is_active": true,
+    "azure_storage": "coredatalaketestint",
+    "service_credential_scope": "TEST_CXSD_SCOPE",
+    "service_credential_secret": "SPN_36_TEST_CXSD_SECRET",
+    "service_credential_id": "SPN_36_TEST_CXSD_ID"
+  },
+  {
+    "environment_name": "Staging",
+    "environment_prefix": "stage",
+    "is_active": false,
+    "azure_storage": "coredatalaketestint",
+    "service_credential_scope": "TEST_CXSD_SCOPE",
+    "service_credential_secret": "SPN_36_TEST_CXSD_SECRET",
+    "service_credential_id": "SPN_36_TEST_CXSD_ID"
+  },
+  {
+    "environment_name": "Production",
+    "environment_prefix": "prod",
+    "is_active": false,
+    "azure_storage": "coredatalakeprodint",
+    "service_credential_scope": "PROD_CXSD_SCOPE",
+    "service_credential_secret": "SPN_15_PROD_CXSD_SECRET",
+    "service_credential_id": "SPN_15_PROD_CXSD_ID"
+  }
+]

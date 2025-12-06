@@ -1,0 +1,63 @@
+environments:
+  dev:
+    env: dev
+    azure_storage_account_name: coredatalaketestint
+    dbx_secret_scope: TEST_DGBD_SCOPE
+    azure_spn_client_secret: DGBD_ADLS_CLIENT_SECRET
+    azure_spn_client_id: DGBD_ADLS_CLIENT_ID
+    azure_tenant_id: DGBD_ADLS_TENANT_ID
+    data_area: dgbd 
+    landing_path: 'abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/'
+    metadata_table: '{data_area}.load_history'
+    layers:
+      raw:
+        layer_name: raw
+        layer_prefix: raw
+        folder: 'inbox/'
+        layer_active_solutions: []
+      bronze:
+        layer_name: bronze
+        layer_prefix: brz
+        folder: 'store/bronze'
+        layer_active_solutions: [MSIGHTS]
+      silver:
+        layer_name: silver
+        layer_prefix: slr
+        folder: 'store/silver'
+        layer_active_solutions: []
+      gold:
+        layer_name: silver
+        layer_prefix: gld
+        folder: 'store/gold'
+        layer_active_solutions: []
+  prod:
+    env: prod
+    azure_storage_account_name: coredatalakeprodint
+    dbx_secret_scope: PROD_DGBD_SCOPE
+    azure_spn_client_secret: DGBD_ADLS_CLIENT_SECRET
+    azure_spn_client_id: DGBD_ADLS_CLIENT_ID
+    azure_tenant_id: DGBD_ADLS_TENANT_ID
+    data_area: dgbd 
+    landing_path: 'abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/'
+    metadata_table: '{data_area}.load_history'
+    layers:
+      raw:
+        layer_name: raw
+        layer_prefix: raw
+        folder: 'inbox/'
+        layer_active_solutions: []
+      bronze:
+        layer_name: bronze
+        layer_prefix: brz
+        folder: 'store/bronze'
+        layer_active_solutions: []
+      silver:
+        layer_name: silver
+        layer_prefix: slr
+        folder: 'store/silver'
+        layer_active_solutions: []
+      gold:
+        layer_name: silver
+        layer_prefix: gld
+        folder: 'store/gold'
+        layer_active_solutions: []

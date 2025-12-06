@@ -1,0 +1,32 @@
+[
+  {
+    "environment_name": "Development",
+    "environment_prefix": "dev",
+    "is_active": true,
+    "azure_storage_account_name": "coredatalaketestint",
+    "service_credential_scope": "TEST_DGBD_SCOPE",
+    "service_credential_secret": "SPN_444_TEST_DGBD_SECRET",
+    "service_credential_id": "SPN_444_TEST_DGBD_ID",
+    "azure_tenant_id": "42f7676c-f455-423c-82f6-dc2d99791af7"
+  },
+  {
+    "environment_name": "Staging",
+    "environment_prefix": "stage",
+    "is_active": false,
+    "azure_storage_account_name": "coredatalaketestint",
+    "service_credential_scope": "TEST_DGBD_SCOPE",
+    "service_credential_secret": "SPN_444_TEST_DGBD_SECRET",
+    "service_credential_id": "SPN_444_TEST_DGBD_ID",
+    "azure_tenant_id": "42f7676c-f455-423c-82f6-dc2d99791af7"
+  },
+  {
+    "environment_name": "Production",
+    "environment_prefix": "prod",
+    "is_active": false,
+    "azure_storage_account_name": "coredatalakeprodint",
+    "service_credential_scope": "PROD_DGBD_SCOPE",
+    "service_credential_secret": "SPN_445_PROD_DGBD_SECRET",
+    "service_credential_id": "SPN_445_PROD_DGBD_ID",
+    "azure_tenant_id": "42f7676c-f455-423c-82f6-dc2d99791af7"
+  }
+]

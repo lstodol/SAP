@@ -1,0 +1,209 @@
+stages:
+  - stage: APPROVAL
+    condition: eq(variables.isValidBranch, 'true')
+    jobs:
+      - job: manual_approval
+        displayName: 'Manual Approval'
+        pool: server
+        timeoutInMinutes: 15
+        steps:
+          - task: ManualValidation@0
+            displayName: 'Manual Approval'
+            timeoutInMinutes: 15
+            inputs:
+              notifyUsers: |
+                jakub.gutkowski@sap.com
+                vladislav.skopiuk@sap.com
+                mateusz.skubich@sap.com
+              instructions: '[Devops] Please confirm deployment'
+              onTimeout: 'reject'
+
+  - stage: DEPLOY
+    condition: |
+      and(
+        succeeded(),
+        eq(variables.isValidBranch, 'true')
+      )
+    dependsOn:
+      - APPROVAL
+    jobs:
+      - job: UpdateConfig
+        displayName: "Update Environment Config"
+        steps:
+          - script: |
+              sudo apt update && \
+              sudo apt-get install -qq -y  unzip
+            displayName: Update and install packages on agent
+          - checkout: self
+            fetchDepth: 1
+            persistCredentials: true
+          - bash: |
+              git config --global user.email "$(githubUsername)@do.not.use.sap.com"
+              git config --global user.name "$(githubUsername)"
+          - task: AzureKeyVault@2
+            displayName: 'Download secrets from Core AKV'
+            inputs:
+              azureSubscription: '$(env)-cdi-azurerm-sc'
+              KeyVaultName: '$(keyVaultName)'
+              SecretsFilter: '*'
+              RunAsPreJob: false
+            
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '3.10'  # Explicitly set a stable version
+              addToPath: true
+            env:
+              ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+              GITHUB_TOKEN: $(github-tech-user-pat)
+
+          - script: |
+              python --version
+              pip --version
+            displayName: "Verify Python Installation"
+
+          - script: |
+              set -e  # Exit on error
+              echo "Current directory: $(pwd)"
+              echo "Checking files in workspace..."
+              ls -R $(Build.SourcesDirectory)
+            displayName: "Debug File Paths"
+            
+          - script: |
+              cd $(Build.SourcesDirectory)/azure_pipelines/scripts
+              python3 update_config.py
+            displayName: "Run Config Update"
+            env:
+              SOURCE_BRANCH: $(Build.SourceBranchName)
+              TARGET_BRANCH: $(branch)
+              BASE_LOCATION: $(Build.SourcesDirectory)
+
+          - script: |
+              set -e  # Exit on error
+              echo "Changed config file location: $(Build.SourcesDirectory)/config/environment_config.json"
+              echo "Checking values"
+              cat $(Build.SourcesDirectory)/config/environment_config.json
+            displayName: "Check config file"
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              pathToPublish: config/environment_config.json
+              artifactName: "UpdatedConfig"
+          - script: |
+              BRANCH_NAME=$(echo "$(Build.SourceBranch)" | sed 's|refs/heads/||')
+
+              git fetch origin "$BRANCH_NAME":"$BRANCH_NAME" || git checkout -b "$BRANCH_NAME"
+              git checkout "$BRANCH_NAME"
+
+              # Commit only if there are changes
+              if git diff --quiet; then
+                echo "No changes detected. Skipping commit."
+                exit 0
+              fi
+              git add config/environment_config.json
+
+              git commit -m "Auto-update environment config before merge to $(branch)"
+
+              git push origin "refs/heads/$BRANCH_NAME"
+
+            displayName: "Commit and Push Updated Config"
+            env:
+              GIT_TERMINAL_PROMPT: 1
+            workingDirectory: $(Build.SourcesDirectory)
+
+
+  - stage: 'Create_Release'
+    condition: |
+      and(
+        succeeded(),
+        eq(variables.isValidBranch, 'true'),
+        eq(variables.createRelease, 'true')
+      )
+    displayName: 'Create Release'
+    dependsOn:
+      - APPROVAL
+      - DEPLOY
+    variables:
+      priority: 140
+    jobs:
+      - job: create_release
+        displayName: 'Create Release'
+        steps:
+          - script: |
+              echo $(region_name)
+            displayName: Region - $(region_name)
+          - script: |
+              sudo apt update && \
+              sudo apt-get install -qq -y  unzip
+            displayName: Update and install packages on agent
+          - checkout: self
+            fetchDepth: 1
+          - task: AzureKeyVault@2
+            displayName: 'Download secrets from Core AKV'
+            inputs:
+              azureSubscription: '$(env)-cdi-azurerm-sc'
+              KeyVaultName: '$(keyVaultName)'
+              SecretsFilter: '*'
+              RunAsPreJob: false
+          - task: Bash@3
+            displayName: 'Create Tag'
+            inputs:
+              targetType: 'inline'
+              script: |
+                git config --global user.email "$(githubUsername)@do.not.use.sap.com"
+                git config --global user.name "$(githubUsername)"
+                currentBranch=`git rev-parse --abbrev-ref HEAD`
+                echo "Current branch: $currentBranch"
+                tagExists=`git tag -l $(releaseVersion)`
+                if [[ -n "$tagExists" ]]
+                then
+                  echo 'Tag $(releaseVersion) is already exists!'
+                else
+                  echo 'Creating tag $(releaseVersion)'
+                  git tag -a $(releaseVersion) -m "[v$(releaseVersion)]: Prepare release $(releaseVersion)" HEAD
+                  git push https://$(githubUsername):$(github-tech-user-pat)@github.tools.sap/CXS/e2e-data-products.git $(releaseVersion)
+                  echo 'Tag $(releaseVersion) created and pushed to remote successfully!'
+                fi
+            env:
+              GIT_TERMINAL_PROMPT: 1
+
+
+  - stage: 'Create_PullRequest'
+    condition: |
+      and(
+        succeeded(),
+        eq(variables.isValidBranch, 'true'),
+        eq(variables.createPR, 'true')
+      )
+    displayName: 'Create Pull Request'
+    dependsOn:
+      - APPROVAL
+      - DEPLOY
+    variables:
+      priority: 150
+    jobs:
+      - job: Create_PullRequest
+        displayName: 'Create Pull Request'
+        steps:
+          - script: |
+              echo $(region_name)
+            displayName: Region - $(region_name)
+          - script: |
+              sudo apt update && \
+              sudo apt-get install -qq -y  unzip
+            displayName: Update and install packages on agent
+          - checkout: self
+            fetchDepth: 1
+          - task: AzureKeyVault@2
+            displayName: 'Download secrets from Core AKV'
+            inputs:
+              azureSubscription: '$(env)-cdi-azurerm-sc'
+              KeyVaultName: '$(keyVaultName)'
+              SecretsFilter: '*'
+              RunAsPreJob: false
+          - script: |
+              cd $(Build.SourcesDirectory)/azure_pipelines/scripts
+              BRANCH_NAME=$(echo "$(Build.SourceBranch)" | sed 's|refs/heads/||')
+              pip install PyGithub
+              python3 create_pull_request.py --sourceGitBranch "$BRANCH_NAME" --destinationGitBranch $(branch) --gitHubToken $(github-tech-user-pat) --pullRequestBodyMessage "$(pullRequestBodyMessage)" --AUTO_MERGE "$(AutoMergeBranch)" 
+            displayName: "Create Pull Request"
+            continueOnError: false

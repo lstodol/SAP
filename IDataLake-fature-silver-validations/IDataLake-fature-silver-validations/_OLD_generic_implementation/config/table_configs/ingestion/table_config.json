@@ -1,0 +1,38 @@
+[
+  {
+    "table_name": "",
+    "target_schema": "dgbd",
+    "solution_name": "ingestion",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "ingestion",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "ingestion_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "marketo_activity_clicklink",
+      "static_prefix": "delta"
+    }
+  },
+  {
+    "table_name": "",
+    "target_schema": "dgbd",
+    "solution_name": "ingestion",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "ingestion",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "ingestion_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "marketo_activity_sendmail",
+      "static_prefix": "delta"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "table_name": "other_orders",
+    "target_schema": "cxsc",
+    "solution_name": "others",
+    "primary_key_columns": "pk_order",
+    "load_type": "incremental",
+    "table_type": "update_by_id",
+    "incremental_column": "pk_order",
+    "source_script_path": "db/others/other_orders.sql",
+    "is_active": true,
+    "send_external": false
+  }
+]

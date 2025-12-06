@@ -1,0 +1,17 @@
+{
+    "name": "processing_metadata",
+    "fields": [
+        {"name": "job_run_id", "type": "STRING"},
+        {"name": "system", "type": "STRING"},
+        {"name": "target_table_name", "type": "STRING"},
+        {"name": "source_table_name", "type": "STRING"},
+        {"name": "load_type", "type": "STRING"},
+        {"name": "highwater_mark", "type": "STRING"},
+        {"name": "job_status", "type": "STRING"},
+        {"name": "schema_version", "type": "STRING"},
+        {"name": "operation", "type": "STRING"},
+        {"name": "operation_pattern", "type": "STRING"},
+        {"name": "start_ts", "type": "TIMESTAMP"},
+        {"name": "end_ts", "type": "TIMESTAMP"}
+    ]
+}

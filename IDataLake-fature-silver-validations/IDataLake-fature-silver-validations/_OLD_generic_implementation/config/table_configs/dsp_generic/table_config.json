@@ -1,0 +1,116 @@
+[
+  {
+    "table_name": "ies_cxs_profile_update",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "update"
+    }
+  },
+  {
+    "table_name": "ies_cxs_profile_socialinteractions",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "socialinteractions"
+    }
+  },
+  {
+    "table_name": "ies_cxs_profile_creation",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "uid",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "creation_piihandled"
+    }
+  },
+  {
+    "table_name": "ies_cxs_profile_disposal",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "uid",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "disposal"
+    }
+  },
+  {
+    "table_name": "ies_cxs_profile_moderation",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "moderation"
+    }
+  },
+  {
+    "table_name": "ies_cxs_profile_reindex",
+    "target_schema": "cxsc",
+    "solution_name": "dsp_generic",
+    "primary_key_columns": "uid",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": true,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ies_cxs_profile",
+      "static_prefix": "delta",
+      "insert": "reindex"
+    }
+  }
+]

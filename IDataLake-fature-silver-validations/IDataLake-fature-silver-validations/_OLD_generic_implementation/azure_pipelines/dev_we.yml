@@ -1,0 +1,63 @@
+parameters:
+  - name: createPR
+    displayName: Create Pull Request
+    type: boolean
+    default: false
+  - name: pullRequestBodyMessage
+    displayName: PR Body message
+    type: string
+  - name: skipValidation
+    displayName: Skip Validation
+    type: boolean
+    default: false
+
+variables:
+  - name: env
+    value: 'dev'
+  - name: branch
+    value: 'develop'
+  - name: isValidBranch
+    value: true
+  - name: AutoMergeBranch
+    value: false
+  - name: storageAccountName
+    value: 'dev0we0cdi0app0st'
+  - name: keyVaultName
+    value: 'dev-we-cdi-core-kv'
+  - name: pool_name
+    value: 'dev-we-cdi-vmss-agent-pool'
+  - name: githubUsername
+    value: 'dev-cdi-github-serviceuser'
+  - name: createPR
+    ${{ if eq(parameters.createPR, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+  - name: createRelease
+    value: 'false'
+  - name: pullRequestBodyMessage
+    value: ${{parameters.pullRequestBodyMessage}}
+  - name: skipValidation
+    ${{ if eq(parameters.skipValidation, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+
+trigger: none
+#trigger:
+#  batch: true
+#  branches:
+#    include:
+#      - develop
+
+pr: none
+
+lockBehavior: sequential
+
+pool:
+  name: '$(pool_name)'
+#pool:
+#  vmImage: ubuntu-latest
+
+extends:
+  template: base.yml

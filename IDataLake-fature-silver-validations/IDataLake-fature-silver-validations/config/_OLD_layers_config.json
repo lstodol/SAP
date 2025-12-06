@@ -1,0 +1,40 @@
+[
+  {
+    "layer_name": "raw",
+    "layer_owner": "DGBD",
+    "layer_owner_email": "jakub.gutkowski@sap.com",
+    "layer_prefix": "raw",
+    "data_area": "dgbd",
+    "landing_path": "abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/",
+    "raw_folder": "inbox/",
+    "bronze_folder": "store/bronze/",
+    "silver_folder": "store/silver/",
+    "gold_folder": "store/gold/",
+    "is_active": false,
+    "layer_active_solutions": 
+    [
+      "MSIGHTS"
+    ]
+  },
+  {
+    "layer_name": "bronze",
+    "layer_owner": "DGBD",
+    "layer_owner_email": "jakub.gutkowski@sap.com",
+    "layer_prefix": "brz",
+    "data_area": "dgbd",
+    "landing_path": "abfss://{data_area}@{azure_storage_account_name}.dfs.core.windows.net/",
+    "raw_folder": "inbox/",
+    "bronze_folder": "store/bronze/",
+    "silver_folder": "store/silver/",
+    "gold_folder": "store/gold/",
+    "is_active": true,
+    "metadata_table": "{data_area}.load_history",
+    "layer_active_solutions": 
+    [
+      "CDI", 
+      "MARKETO", 
+      "SAP.COM"
+    ]
+  }
+]
+  

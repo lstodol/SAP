@@ -1,0 +1,11 @@
+resources:
+  jobs:
+    JOB_test:
+      name: JOB_test
+      tasks:
+        - task_key: task_00
+          spark_python_task:
+            python_file: /Workspace/Users/ewa.piatek@sap.com/IDataLake/notebooks/00_cluster_setup.py
+          existing_cluster_id: 0821-094259-un3enukt
+      queue:
+        enabled: true

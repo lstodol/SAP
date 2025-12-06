@@ -1,0 +1,26 @@
+[
+  {
+    "table_name": "customers",
+    "target_schema": "cxsc",
+    "solution_name": "data_products",
+    "primary_key_columns": "pk_cust",
+    "load_type": "incremental",
+    "table_type": "update_by_timestamp",
+    "incremental_column": "f_ts",
+    "source_script_path": "db/e2edp/customers.sql",
+    "is_active": false,
+    "send_external": false
+  },
+  {
+    "table_name": "t_orders_JG",
+    "target_schema": "cxsc",
+    "solution_name": "data_products",
+    "primary_key_columns": "pk_orders",
+    "load_type": "full",
+    "table_type": "",
+    "incremental_column": "",
+    "source_script_path": "db/e2edp/orders.sql",
+    "is_active": true,
+    "send_external": false
+  }
+]

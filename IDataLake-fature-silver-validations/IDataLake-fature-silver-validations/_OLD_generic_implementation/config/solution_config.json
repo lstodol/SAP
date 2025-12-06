@@ -1,0 +1,43 @@
+[
+  {
+    "solution_name": "data_products",
+    "solution_owner": "Data Products Team",
+    "target_table_prefix": "DP",
+    "is_active": false
+  },
+  {
+    "solution_name": "others",
+    "solution_owner": "Others Team",
+    "target_table_prefix": "OTH",
+    "is_active": false
+  },
+  {
+    "solution_name": "cxs_generic",
+    "solution_owner": "CXS Team",
+    "target_table_prefix": "CXS",
+    "is_active": false
+  },
+  {
+    "solution_name": "dsp_generic",
+    "solution_owner": "Datasphere",
+    "target_table_prefix": "DSP",
+    "is_active": false,
+    "external_targets":
+    {
+      "HANA_DSP": true
+    }
+  },
+  {
+    "solution_name": "marketo",
+    "solution_owner": "CXS Marketo",
+    "target_table_prefix": "MAR",
+    "is_active": true
+  },
+  {
+    "solution_name": "ingestion",
+    "solution_owner": "DGBD",
+    "target_table_prefix": "RAW",
+    "is_active": true
+  }
+]
+  

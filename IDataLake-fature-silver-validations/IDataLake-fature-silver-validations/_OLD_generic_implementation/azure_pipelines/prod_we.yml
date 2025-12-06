@@ -1,0 +1,60 @@
+parameters:
+  - name: createPR
+    displayName: Create Pull Request
+    type: boolean
+    default: false
+  - name: pullRequestBodyMessage
+    displayName: PR Body message
+    type: string
+    default: Automated Production Release
+  - name: skipValidation
+    displayName: Skip Validation
+    type: boolean
+    default: false
+
+variables:
+  - name: env
+    value: 'prod'
+  - name: branch
+    value: 'prod'
+  - name: isValidBranch
+    value: $[ startsWith(variables['Build.SourceBranch'], 'refs/tags/') ]
+  - name: AutoMergeBranch
+    value: true
+  - name: storageAccountName
+    value: 'prod0we0cdi0app0st'
+  - name: keyVaultName
+    value: 'prod-we-cdi-core-kv'
+  - name: pool_name
+    value: 'prod-we-cdi-vmss-agent-pool'
+  - name: cert_file_name
+    value: 'cxs-producer-prod.pfx'
+  - name: githubUsername
+    value: 'prod-cdi-github-serviceuser'
+  - name: createPR
+    ${{ if eq(parameters.createPR, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+  - name: createRelease
+    value: 'false'
+  - name: pullRequestBodyMessage
+    value: ${{parameters.pullRequestBodyMessage}}
+  - name: skipValidation
+    ${{ if eq(parameters.skipValidation, true) }}:
+      value: 'true'
+    ${{ else }}:
+      value: 'false'
+
+pr: none
+trigger: none
+
+lockBehavior: sequential
+
+pool:
+  name: '$(pool_name)'
+#pool:
+#  vmImage: ubuntu-latest
+
+extends:
+  template: base.yml

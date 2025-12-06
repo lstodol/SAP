@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Marketo test CDI",
+    "table_name": "marketo_activity_clicklink",
+    "is_active": false,
+    "source_schema": "cxsd",
+    "target_schema": "dgbd",
+    "solution_name": "CDI",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "raw",
+    "incremental_column": "time",
+    "send_external": false,
+    "source_script_path": ""
+  },
+  {
+    "name": "Marketo test CDI 2",
+    "table_name": "marketo_activity_sendmail",
+    "is_active": false,
+    "source_schema": "cxsd",
+    "target_schema": "dgbd",
+    "solution_name": "CDI",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "raw",
+    "incremental_column": "time",
+    "send_external": false,
+    "source_script_path": ""
+  }
+]

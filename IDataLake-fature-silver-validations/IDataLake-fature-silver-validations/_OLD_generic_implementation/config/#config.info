@@ -1,0 +1,48 @@
+environment_config.json parameters additional information:
+
+{
+      "environment_name": "Development",    # => Environment name
+      "environment_prefix": "dev",          # => Prefix added to table name
+      "is_active": false                    # => Flag describing if the environment is active
+}
+
+
+solution_config.json parameters additional information:
+
+{
+    "solution_name": "data_products",           # => A unique identifier for the solution. It is used as the join key between solution_config and table_config. In DeltaOperations class, this ensures that a table’s configuration is linked with the correct solution-level settings.
+    "solution_owner": "Data Products Team",     # => Specifies the department or team responsible for the solution. This information is helpful for support, auditing, and tracking configuration ownership. 
+    "target_table_prefix: "DSP",                # => Prefix of table exported to target system.
+    "is_active": true ,                         # => Flag describing if the solution should be loaded (child elements could be disabled on another level)
+    "external_targets":                         # => Extra parameters for generic load. Dictionary of external target systems with a flag for each one.
+    {
+      "HANA_DSP": true                          # => The target system to which table will be send after processing in Databricks.
+    }
+}
+
+
+table_config.json parameters additional information:
+
+{
+    "table_name": "customers",                        # => Target table name parameter, saying under what name the data will be written. This is used in multiple methods within DeltaOperations—for example, in constructing SQL queries, building target table names, and logging operations—ensuring that each table is properly identified throughout the data processing workflow.
+    "target_schema": "cxsc",                          # => Target table schema
+    "solution_name": "data_products",                 # => Key to the solution_config.json configuration 
+    "primary_key_columns": "pk_cust",                 # => List of primary keys based on which delta load will be performed
+    "load_type": "incremental",                       # => Type of the load full / incremental
+    "table_type": "update_by_timestamp",              # => Type of the table, based on which special handling is made in the code i.e. generic
+    "incremental_column": "f_ts",                     # => Column name based on which incremental load saves checkpoint
+    "source_script_path": "db/e2edp/customers.sql",   # => Script executed if the proper table_type is set (not for generic type)
+    "is_active": false,                               # => Flag describing if the table load is active
+    "send_external": false,                           # => Flag describing if the table is send to external system defined in solution_config
+    "generic_params":                                 # => Extra parameters for generic load, pointing insert/update/delete tables
+    {
+        "source_schema:                               # => Specifies the schema of the source data. This is used to dynamically build source table names.
+        "source_table_pattern":                       # => A pattern used to identify the source table name for . This helps in selecting the correct table version during data load operations.
+        "static_prefix":                              # => A static prefix used in naming conventions or processing steps. This ensures consistency across table names or data transformation logic.
+        "insert":                                     # => Defines the table name pattern for insert operations. DeltaOperations uses this to determine the correct process for new records.
+        "update":                                     # => Defines the table name pattern for update operations. Allowing DeltaOperations to apply the correct logic for modified rows.
+        "delete":                                     # => Defines the table name pattern for delete operations. This enables DeltaOperations to remove records or handle deletions as required.
+    }
+}
+
+

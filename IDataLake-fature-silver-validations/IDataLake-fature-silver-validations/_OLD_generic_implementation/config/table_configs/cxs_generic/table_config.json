@@ -1,0 +1,44 @@
+[
+  {
+    "table_name": "ium_uid_account",
+    "target_schema": "cxsc",
+    "solution_name": "cxs_generic",
+    "primary_key_columns": "uid",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ium_uid_account",
+      "static_prefix": "delta",
+      "insert": "creation_piihandled",
+      "update": "update_piihandled",
+      "delete": "deletion"
+    }
+  },
+  {
+    "table_name": "ium_uid_account_view_test",
+    "target_schema": "cxsc",
+    "solution_name": "cxs_generic",
+    "primary_key_columns": "data_uid",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "sap_ium_uid_account",
+      "static_prefix": "v",
+      "insert": "creation_piihandled",
+      "update": "update_piihandled",
+      "delete": "deletion"
+    }
+  }
+]

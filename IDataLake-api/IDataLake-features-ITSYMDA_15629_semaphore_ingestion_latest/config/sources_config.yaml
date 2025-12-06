@@ -1,0 +1,320 @@
+sources:
+  marketo_cdi:
+    interface: hive
+    load_type: delta_stream
+    is_active: true
+    source_file_extension: delta
+    source_schema: cxsd
+    target_schema: dgbd
+    schedule_group: intraday
+    env_name_mapping:
+      dev: stage
+      prod: prod
+    tables:
+      Add_to_Nurture:
+        source_name: v_{env_name}_marketo_activity_addtonurture_1
+        bronze_target: bronze_marketo_activity_addtonurture
+        bronze_flatten_target: bronze_marketo_activity_addtonurture_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+        silver_rules:
+          - type: deduplicate
+          - type: drop_nulls
+            params:
+              threshold: 0.9
+          - type: custom
+            params:
+              function: func_name
+        # transpose: 
+            # key:
+            # - activities_marketoGUID
+            # transpose_cols:
+            # - activities_attributes_name
+            # value_cols:
+            # - activities_attributes_value
+            # agg_func:
+            # - first
+      Change_Nurture_Cadence:
+        source_name: v_{env_name}_marketo_activity_changenurturecadence_1
+        bronze_target: bronze_marketo_activity_changenurturecadence
+        bronze_flatten_target: bronze_marketo_activity_changenurturecadence_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Change_Revenue_Stage:
+        source_name: v_{env_name}_marketo_activity_changerevenuestage_1
+        bronze_target: bronze_marketo_activity_changerevenuestage
+        bronze_flatten_target: bronze_marketo_activity_changerevenuestage_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Click_Email:
+        source_name: v_{env_name}_marketo_activity_clickemail_1
+        bronze_target: bronze_marketo_activity_clickemail_1
+        bronze_flatten_target: bronze_marketo_activity_clickemail_1_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Click_Link:
+        source_name: v_{env_name}_marketo_activity_clicklink_piihandled_3
+        bronze_target: bronze_marketo_activity_clicklink
+        bronze_flatten_target: bronze_marketo_activity_clicklink_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Email_Bounced:
+        source_name: v_{env_name}_marketo_activity_emailbounced_piihandled_2
+        bronze_target: bronze_marketo_activity_emailbounced
+        bronze_flatten_target: bronze_marketo_activity_emailbounced_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Email_Bounced_Soft:
+        source_name: v_{env_name}_marketo_activity_emailbouncedsoft_piihandled_2
+        bronze_target: bronze_marketo_activity_emailbouncedsoft
+        bronze_flatten_target: bronze_marketo_activity_emailbouncedsoft_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Email_Delivered:
+        source_name: v_{env_name}_marketo_activity_emaildelivered_1
+        bronze_target: bronze_marketo_activity_emaildelivered
+        bronze_flatten_target: bronze_marketo_activity_emaildelivered_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Open_Email:
+        source_name: v_{env_name}_marketo_activity_openemail_1
+        bronze_target: bronze_marketo_activity_openemail
+        bronze_flatten_target: bronze_marketo_activity_openemail_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Send_Email:
+        source_name: v_{env_name}_marketo_activity_sendemail_1
+        bronze_target: bronze_marketo_activity_sendemail
+        bronze_flatten_target: bronze_marketo_activity_sendemail_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Unsubscribe_Email:
+        source_name: v_{env_name}_marketo_activity_unsubscribeemail_piihandled_2
+        bronze_target: bronze_marketo_activity_unsubscribeemail
+        bronze_flatten_target: bronze_marketo_activity_unsubscribeemail_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+      Visit_Web_Page:
+        source_name: v_{env_name}_marketo_activity_visitwebpage_piihandled_3
+        bronze_target: bronze_marketo_activity_visitwebpage
+        bronze_flatten_target: bronze_marketo_activity_visitwebpage_flat
+        silver_target:
+        key:
+        json_col: data_attributes
+  ngds:
+    interface: adls
+    load_type: delta_stream
+    is_active: true
+    source_file_extension: json
+    schedule_group: intraday
+    tables:
+      ngds:
+        source_path: NGDS
+        bronze_target: bronze_ngds
+        bronze_flatten_target: bronze_ngds_flat
+        json_col: value
+        schema_type: dynamic
+  all-in-one-api:
+    interface: adls
+    load_type: delta_stream
+    is_active: true
+    source_file_extension: json
+    target_schema: dgbd
+    schedule_group: intraday
+    tables:
+      all_in_one_api:
+        source_path: ALL-IN-ONE-API
+        bronze_target: bronze_all_in_one_api
+        bronze_flatten_target: bronze_all_in_one_api_flat
+        json_col: value
+  msights:
+    interface: s3
+    load_type: delta_stream
+    is_active: true
+    s3_bucket: sap-bm
+    s3_region_secret: MSIGHTS_S3_REGION
+    s3_access_key_secret: MSIGHTS_S3_ACCESS_KEY
+    s3_secret_key_secret: MSIGHTS_S3_SECRET_KEY
+    source_file_extension: csv
+    target_schema: dgbd
+    schedule_group: intraday
+    tables:
+      CrossRegionStandard:
+        source_name: "Cross Region Standard"
+        source_path: "Cross Region Standard/"
+        delimiter: ","
+        quote_char: "\""
+        escape_char: "\""
+        bronze_target: bronze_msights_cross_region_gdpr_standards
+        silver_target:
+        key:
+      HQL_OCAppt:
+        source_name: HQL_OCAppt
+        source_path: HQL_OCAppt/
+        delimiter: ","
+        quote_char: "\""
+        escape_char: "\""
+        bronze_target: bronze_msights_sap_hql_oc_appointments
+        silver_target:
+        key:
+      HQR_NQR_Global:
+        source_name: "HQR_NQR_Global"
+        source_path: "HQR_NQR_Global/"
+        delimiter: ","
+        quote_char: '"'
+        escape_char: '"'
+        multiline: True
+        bronze_target: bronze_msights_hqr_nqr_global
+        silver_target:
+        key:
+      LinkedinExtended:
+        source_name: "Linkedin Extended"
+        source_path: "Linkedin Extended/"
+        delimiter: ","
+        quote_char: "\""
+        escape_char: "\""
+        bronze_target: bronze_msights_linkedin_extended
+        silver_target:
+        key:
+      MetaExtended:
+        source_name: "Meta Extended"
+        source_path: "Meta Extended/"
+        delimiter: ","
+        quote_char: "\""
+        escape_char: "\""
+        bronze_target: bronze_msights_meta_extended
+        silver_target:
+        key:
+  lookup_tables:
+    source_name: lookups
+    interface: adls
+    is_active: true
+    target_schema: dgbd
+    schedule_group: intraday
+    source_file_extension: csv
+    tables:
+      mobile_device_attributes:
+        source_path: lookup_raw_files/mobile_device_attributes
+        bronze_target: bronze_lookup_mobile_device_attributes
+        delimiter: ","
+        load_type: overwrite
+      events_to_interactions_mapping:
+        source_path: lookup_raw_files/events_to_interactions_mapping
+        bronze_target: bronze_lookup_events_to_interactions_mapping
+        delimiter: ","
+        load_type: overwrite
+      va_details: 
+        source_path: lookup_raw_files/va_details
+        bronze_target: bronze_lookup_va_details
+        delimiter: ";"
+        load_type: overwrite
+      crmc_mktpl_ctypt: 
+        source_path: lookup_raw_files/CRMC_MKTPL_CTYPT
+        bronze_target: bronze_lookup_crmc_mktpl_ctypt
+        delimiter: ";"
+        load_type: overwrite
+      smc_interactions:
+        source_path: lookup_raw_files/smc_interactions
+        bronze_target: bronze_lookup_smc_interactions
+        delimiter: ","
+        load_type: append
+      custom_event_metrics:
+        source_path: lookup_raw_files/custom_event_metrics
+        bronze_target: bronze_lookup_custom_event_metrics
+        delimiter: ","
+        load_type: overwrite
+  mlak:
+    interface: hive
+    load_type: full_batch
+    is_active: true
+    source_file_extension: delta
+    env_name_mapping:
+      dev: test
+      prod: prod
+    source_catalog: mlak_{env_name}_data
+    source_schema: mlak_schema
+    schedule_group: intraday
+    tables:
+      Adobe:
+        source_name: adobe_analytics
+        bronze_target: bronze_adobe_analytics
+        bronze_filter: "touchdate >= date_sub(current_date(), 730)"
+        clustering_col: "touchdate"
+      mktplanningtool:
+        source_name: mktplanningtool_c4s
+        bronze_target: bronze_mktplanningtool_c4s
+        bronze_filter:
+  dam:
+    interface: adls
+    load_type: delta_stream
+    is_active: true
+    source_file_extension: json
+    target_schema: dgbd
+    schedule_group: intraday
+    tables:
+      dam:
+        source_path: DAM
+        bronze_target: bronze_dam
+        bronze_flatten_target: bronze_dam_flat
+        json_col: value
+  ptt:
+    interface: adls
+    is_active: true
+    target_schema: dgbd
+    schedule_group: intraday
+    source_file_extension: csv
+    tables:
+      ptt:
+        source_path: PTT
+        bronze_target: bronze_ptt_data
+        delimiter: ","
+        load_type: append
+  semaphore:
+    interface: api
+    is_active: true
+    target_schema: dgbd
+    schedule_group: intraday
+    api_name: semaphore_subterms
+    api_key_secret: SEMAPHORE_API_KEY
+    tables:
+      subterms:
+        bronze_target: bronze_semaphore_terms
+        load_type: append
+        bronze_flatten_target: bronze_semaphore_terms_flat
+        json_col: json_string
+        schema_type: explode_semaphore
+        terms: 
+        - [PROGRAM, f3dbef83-2e74-4581-b83d-7c0c73360c7e]
+        - [ASSET_TYPE, 809f461a-f99a-46ef-802f-756a4c45fa7a]
+        - [AUTHORIZATIONS, 148383578052760942928056]
+        - [COMPANY_SIZE, 39581488874379468426238]
+        - [CONTENT_CATEGORY, 129946426647673591982273149825710]
+        - [EVENT, 166068953060473510187187514182568]
+        - [FILE_TYPE, 890838500811857479914047373099880]
+        - [INDUSTRY, 185525050692774792689663]
+        - [LANGUAGE, 135437842646801943993678]
+        - [LICENSE_MATERIAL, 5c056ec9-cffb-47f8-9fd2-e2fc924de2ee]
+        - [LINE_OF_BUSINESS, 21845223534849439558659]
+        - [MARKET_UNIT, dad70edb-e011-48f0-a6e5-628c5b991237]
+        - [MEDIA_PUBLISHER, 1db3ac04-f068-449f-9f01-2ee0c323a9cf]
+        - [PRODUCT_CATEGORY, 82016090-429e-4e6c-ae7f-31b51f2e53be]
+        - [REGION_COUNTRY, 25371784933258424428471]
+        - [SERVICES_AND_SUPPORT, 779556686016916372029144161113304]
+        - [SOFTWARE_PRODUCT, SAP1]
+        - [SOLUTION_AREA, c8d2fa53-b7ac-11ec-bd61-bc091bf1a049]
+        - [TASK, 81551741164614128725020]
+        - [TOPIC, 82352407468693968798155]
+        - [TYPE, 211459137732392306421747]
+        - [WEBSITE_IDENTIFIER, 727760837953853694934419862761888]
+

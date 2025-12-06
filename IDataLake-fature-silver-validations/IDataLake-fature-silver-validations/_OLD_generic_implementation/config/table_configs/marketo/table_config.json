@@ -1,0 +1,40 @@
+[
+  {
+    "table_name": "marketo_activity_clicklink",
+    "target_schema": "dgbd",
+    "solution_name": "marketo",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "marketo_activity",
+      "static_prefix": "delta",
+      "insert": "clicklink_piihandled"
+    }
+  },
+  {
+    "table_name": "marketo_activity_sendmail",
+    "target_schema": "dgbd",
+    "solution_name": "marketo",
+    "primary_key_columns": "event_id",
+    "load_type": "incremental",
+    "table_type": "generic",
+    "incremental_column": "time",
+    "is_active": true,
+    "send_external": false,
+    "source_script_path": "",
+    "generic_params":
+    {
+      "source_schema": "cxsd",
+      "source_table_pattern": "marketo_activity",
+      "static_prefix": "delta",
+      "insert": "sendmail"
+    }
+  }
+]
